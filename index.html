@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clasa a VII-a • Antrenament ERRE: Triunghiuri congruente</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #0f172a; scroll-behavior: smooth; }
+    .math-font { font-family: 'JetBrains Mono', monospace; }
+    .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .card-hover:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12); }
+    @media print { .no-print { display: none !important; } body { background: #ffffff; } }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- ANTET & NAVIGARE -->
+  <header class="bg-gradient-to-r from-teal-900 via-emerald-900 to-slate-900 text-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-200 mb-1">
+            <span class="bg-teal-700/70 px-2.5 py-0.5 rounded-full border border-teal-400/30">Clasa a VII-a • 2 Lecții × 45 min (Sinteză + Sinteză Integrativă)</span>
+            <span class="bg-amber-500/20 text-amber-200 px-2.5 py-0.5 rounded-full border border-amber-400/30">Pregătire Evaluare Sumativă</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+            Triunghiuri congruente — Antrenament Interactiv (Model ERRE)
+          </h1>
+        </div>
+
+        <nav class="no-print flex flex-wrap items-center gap-2">
+          <a href="#evocare" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-sm font-medium transition flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-full bg-amber-400 text-slate-900 font-bold text-xs flex items-center justify-center">E</span> Evocare
+          </a>
+          <a href="#sens" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-sm font-medium transition flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-full bg-sky-400 text-slate-900 font-bold text-xs flex items-center justify-center">R</span> Sens (Teorie)
+          </a>
+          <a href="#reflectie" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-sm font-medium transition flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-full bg-emerald-400 text-slate-900 font-bold text-xs flex items-center justify-center">R</span> Antrenament
+          </a>
+          <a href="#extindere" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-sm font-medium transition flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-full bg-rose-400 text-slate-900 font-bold text-xs flex items-center justify-center">E</span> Evaluare & QR
+          </a>
+          <button onclick="document.getElementById('trapsBox').classList.toggle('hidden')" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-sm font-semibold shadow cursor-pointer">
+            ⚠ Capcane frecvente!
+          </button>
+          <button onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-white text-slate-900 text-sm font-semibold shadow cursor-pointer">
+            🖨 Tipărește
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- PANOU CAPCANE FRECVENTE -->
+  <div id="trapsBox" class="hidden bg-rose-50 border-b-2 border-rose-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-extrabold text-rose-900">🚨 Cele 3 capcane clasice la Evaluarea sumativă „Triunghiuri congruente”</h2>
+        <button onclick="document.getElementById('trapsBox').classList.add('hidden')" class="text-rose-800 font-bold text-sm px-3 py-1 rounded bg-rose-200/70 cursor-pointer">Închide ✕</button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+        <div class="bg-white p-4 rounded-xl border border-rose-200">
+          <div class="font-bold text-rose-700 mb-1">Capcana #1: „Criteriul fals LLU”</div>
+          <p class="text-slate-600">Două laturi și un unghi <strong>care nu este cuprins între ele</strong> (LLU) <strong>NU garantează</strong> congruența! Unghiul trebuie să fie cuprins între cele două laturi (<strong>LUL</strong>).</p>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-rose-200">
+          <div class="font-bold text-rose-700 mb-1">Capcana #2: „Ordinea greșită a vârfurilor”</div>
+          <p class="text-slate-600">Când scrii <span class="math-font font-bold">ΔABC ≡ ΔMNP</span>, trebuie ca <span class="math-font">∢A ≡ ∢M</span>, <span class="math-font">∢B ≡ ∢N</span>, <span class="math-font">∢C ≡ ∢P</span>. Altfel vei egala laturi greșite!</p>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-rose-200">
+          <div class="font-bold text-rose-700 mb-1">Capcana #3: „Confuzia între liniile importante”</div>
+          <p class="text-slate-600"><strong>Înălțimea</strong> face unghi de <span class="math-font">90°</span>; <strong>mediana</strong> împarte latura opusă în 2 segmente egale; <strong>bisectoarea</strong> împarte unghiul în 2 unghiuri egale. Doar în triunghiul isoscel/echilateral coincid!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-14">
+
+    <!-- ========================================================= -->
+    <!-- E — EVOCARE (LECȚIA 1 + LECȚIA 2)                         -->
+    <!-- ========================================================= -->
+    <section id="evocare" class="scroll-mt-24">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-11 h-11 rounded-2xl bg-amber-400 text-slate-950 font-extrabold text-xl flex items-center justify-center shadow-md">E</div>
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Lecția 1 (8 min) + Lecția 2 (6 min)</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Evocare: Triunghiurile și congruența în viața reală</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Situația 1: Rigiditatea triunghiului (LLL) + Măsurarea lățimii unui râu -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm card-hover">
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold mb-3">
+            🏗 Situație din cotidian #1: De ce podurile și acoperișurile au formă de triunghi?
+          </span>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Rigiditatea triunghiului (Criteriul LLL) și Drumul cel mai scurt</h3>
+          <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+            Dacă bați 4 șipci în cuie sub formă de dreptunghi, figura se deformează ușor. Dacă bați <strong>3 șipci</strong> sub formă de triunghi, forma nu se mai poate modifica fără a rupe laturile — acesta este principiul <strong>criteriului LLL</strong>!
+          </p>
+
+          <!-- Ilustrație SVG: Măsurarea lățimii unui râu cu triunghiuri congruente -->
+          <div class="bg-slate-50 rounded-xl border border-slate-200 p-4">
+            <div class="text-xs font-bold text-teal-800 mb-2">🌊 Situație din cotidian #2: Cum măsurăm lățimea unui râu fără să-l traversăm?</div>
+            <svg viewBox="0 0 460 205" class="w-full h-auto max-h-52 mx-auto" role="img" aria-label="Măsurarea lățimii unui râu folosind triunghiuri congruente">
+              <rect x="10" y="15" width="440" height="58" rx="6" fill="#bae6fd" />
+              <text x="380" y="48" fill="#0369a1" font-size="12" font-weight="700">RÂU (obstacol)</text>
+              <line x1="10" y1="15" x2="450" y2="15" stroke="#0284c7" stroke-width="2"/>
+              <line x1="10" y1="73" x2="450" y2="73" stroke="#15803d" stroke-width="3"/>
+              <text x="375" y="90" fill="#15803d" font-size="11" font-weight="700">Malul accesibil</text>
+
+              <circle cx="110" cy="18" r="5" fill="#dc2626"/>
+              <text x="95" y="13" fill="#991b1b" font-size="12" font-weight="800">A (copac)</text>
+
+              <polygon points="110,18 110,73 210,73" fill="#fef08a" fill-opacity="0.55" stroke="#ca8a04" stroke-width="2" stroke-dasharray="4 3"/>
+              <polyline points="110,61 122,61 122,73" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+
+              <polygon points="210,73 310,73 310,165" fill="#bbf7d0" fill-opacity="0.75" stroke="#16a34a" stroke-width="2.5"/>
+              <polyline points="298,73 298,85 310,85" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+
+              <circle cx="110" cy="73" r="4.5" fill="#0f172a"/><text x="96" y="88" font-size="12" font-weight="800">B</text>
+              <circle cx="210" cy="73" r="5" fill="#2563eb"/><text x="204" y="65" fill="#1d4ed8" font-size="12" font-weight="800">C (mijloc)</text>
+              <circle cx="310" cy="73" r="4.5" fill="#0f172a"/><text x="315" y="88" font-size="12" font-weight="800">D</text>
+              <circle cx="310" cy="165" r="5" fill="#dc2626"/><text x="318" y="170" fill="#991b1b" font-size="12" font-weight="800">E</text>
+
+              <line x1="158" y1="68" x2="158" y2="78" stroke="#2563eb" stroke-width="2"/>
+              <line x1="260" y1="68" x2="260" y2="78" stroke="#2563eb" stroke-width="2"/>
+
+              <g transform="translate(14, 102)">
+                <rect x="0" y="0" width="245" height="92" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+                <text x="10" y="19" fill="#0f172a" font-size="11" font-weight="800">Cum aflăm lățimea AB a râului?</text>
+                <text x="10" y="37" fill="#334155" font-size="10.5">1. Luăm BC = CD pe mal și ∢B = ∢D = 90°.</text>
+                <text x="10" y="54" fill="#334155" font-size="10.5">2. Mergem perpendicular până vedem A, C, E în linie.</text>
+                <text x="10" y="72" fill="#0f766e" font-size="11" font-weight="800">3. ΔABC ≡ ΔEDC (ULU) ⇒ AB = ED!</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Simulator interactiv pentru Inegalitatea triunghiului -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm card-hover flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-teal-100 text-teal-900 text-xs font-bold mb-3">
+              🧪 Laborator Interactiv: Inegalitățile în triunghi
+            </span>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Poate exista un triunghi cu laturile a, b, c?</h3>
+            <p class="text-sm text-slate-600 mb-4">
+              Într-un triunghi, <strong>orice latură este mai mică decât suma celorlalte două</strong> (și mai mare decât modulul diferenței lor): <span class="math-font font-bold text-teal-800">|b − c| &lt; a &lt; b + c</span>. Testează cu glisoarele:
+            </p>
+
+            <div class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200 mb-4">
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>Latura a = <span id="labA" class="text-teal-700">5</span> cm</span>
+                </div>
+                <input id="rangeA" type="range" min="1" max="15" value="5" oninput="checkTriangleLab()" class="w-full accent-teal-600 cursor-pointer">
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>Latura b = <span id="labB" class="text-teal-700">7</span> cm</span>
+                </div>
+                <input id="rangeB" type="range" min="1" max="15" value="7" oninput="checkTriangleLab()" class="w-full accent-teal-600 cursor-pointer">
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>Latura c = <span id="labC" class="text-teal-700">10</span> cm</span>
+                </div>
+                <input id="rangeC" type="range" min="1" max="15" value="10" oninput="checkTriangleLab()" class="w-full accent-teal-600 cursor-pointer">
+              </div>
+            </div>
+          </div>
+
+          <div id="triangleLabResult" class="p-4 rounded-xl text-sm font-semibold"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- R — REALIZAREA SENSULUI (SINTEZA CELOR 12 TEME)           -->
+    <!-- ========================================================= -->
+    <section id="sens" class="scroll-mt-24">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-11 h-11 rounded-2xl bg-sky-500 text-white font-extrabold text-xl flex items-center justify-center shadow-md">R</div>
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-sky-700">Sinteza completă a modulului (Clasa a VII-a)</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Realizarea Sensului: Toate regulile într-un singur loc</h2>
+        </div>
+      </div>
+
+      <!-- 1. LINII IMPORTANTE CU DESENE DEMONSTRATIVE (ÎNĂLȚIME, MEDIANĂ, BISECTOARE) -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm card-hover mb-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="px-2.5 py-1 rounded-md bg-sky-100 text-sky-900 text-xs font-bold">1. Linii importante în triunghi (Desenele demonstrative & Marcajele obligatorii)</span>
+            <h3 class="text-lg font-extrabold text-slate-900 mt-1.5">Cum recunoști și cum demonstrezi pe desen că un segment este înălțime, mediană sau bisectoare?</h3>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- DESEN 1: ÎNĂLȚIMEA -->
+          <div class="rounded-xl bg-blue-50/50 border-2 border-blue-200 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-sm font-extrabold text-blue-900">📐 ÎNĂLȚIMEA (AD ⊥ BC)</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800">Unghi de 90°</span>
+              </div>
+
+              <!-- SVG Înălțime -->
+              <div class="bg-white rounded-lg border border-blue-100 p-2 my-2">
+                <svg viewBox="0 0 260 175" class="w-full h-auto max-h-44 mx-auto" role="img" aria-label="Desen demonstrativ pentru înălțimea în triunghi">
+                  <!-- Triunghiul ABC -->
+                  <polygon points="85,22 25,142 235,142" fill="#eff6ff" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+                  <!-- Înălțimea AD -->
+                  <line x1="85" y1="22" x2="85" y2="142" stroke="#2563eb" stroke-width="2.8"/>
+                  <!-- Semnul unghiului drept la D (90 grade) -->
+                  <polyline points="85,127 100,127 100,142" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+                  <circle cx="92.5" cy="134.5" r="1.8" fill="#dc2626"/>
+                  <!-- Eticheta 90 grade -->
+                  <text x="104" y="132" fill="#dc2626" font-size="11" font-weight="800">90°</text>
+                  <!-- Vârfuri și piciorul perpendicularei -->
+                  <circle cx="85" cy="22" r="3.5" fill="#1e293b"/>
+                  <text x="80" y="15" fill="#0f172a" font-size="13" font-weight="800">A</text>
+                  <circle cx="25" cy="142" r="3.5" fill="#1e293b"/>
+                  <text x="12" y="154" fill="#0f172a" font-size="13" font-weight="800">B</text>
+                  <circle cx="235" cy="142" r="3.5" fill="#1e293b"/>
+                  <text x="238" y="154" fill="#0f172a" font-size="13" font-weight="800">C</text>
+                  <circle cx="85" cy="142" r="4" fill="#2563eb"/>
+                  <text x="79" y="160" fill="#1d4ed8" font-size="13" font-weight="800">D</text>
+                  <!-- Eticheta pe segment -->
+                  <text x="52" y="88" fill="#2563eb" font-size="11" font-weight="800">înălțime</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="text-xs text-slate-700 space-y-1.5 mt-1">
+              <p><strong>Ce demonstrează desenul?</strong> Semnul unghiului drept (<span class="text-red-600 font-bold">90°</span>) arată că <span class="math-font font-bold text-blue-800">AD ⊥ BC</span>.</p>
+              <p class="text-slate-600"><strong>Ce folosim în probleme:</strong> <span class="math-font">∢ADB = ∢ADC = 90°</span> (obținem două triunghiuri dreptunghice!). Cele 3 înălțimi se intersectează în <strong>ortocentrul H</strong>.</p>
+            </div>
+          </div>
+
+          <!-- DESEN 2: MEDIANA -->
+          <div class="rounded-xl bg-emerald-50/50 border-2 border-emerald-200 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-sm font-extrabold text-emerald-900">📏 MEDIANA (BM = MC)</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Mijlocul laturii</span>
+              </div>
+
+              <!-- SVG Mediană -->
+              <div class="bg-white rounded-lg border border-emerald-100 p-2 my-2">
+                <svg viewBox="0 0 260 175" class="w-full h-auto max-h-44 mx-auto" role="img" aria-label="Desen demonstrativ pentru mediana în triunghi">
+                  <!-- Triunghiul ABC -->
+                  <polygon points="85,22 25,142 235,142" fill="#ecfdf5" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+                  <!-- Mijlocul M al lui BC: (25+235)/2 = 130 -->
+                  <!-- Mediana AM -->
+                  <line x1="85" y1="22" x2="130" y2="142" stroke="#059669" stroke-width="2.8"/>
+                  <!-- Marcaje de congruență pe BM și MC (două liniuțe pe fiecare jumătate) -->
+                  <line x1="74" y1="136" x2="78" y2="148" stroke="#dc2626" stroke-width="2.2"/>
+                  <line x1="80" y1="136" x2="84" y2="148" stroke="#dc2626" stroke-width="2.2"/>
+                  <line x1="179" y1="136" x2="183" y2="148" stroke="#dc2626" stroke-width="2.2"/>
+                  <line x1="185" y1="136" x2="189" y2="148" stroke="#dc2626" stroke-width="2.2"/>
+                  <!-- Vârfuri și mijlocul M -->
+                  <circle cx="85" cy="22" r="3.5" fill="#1e293b"/>
+                  <text x="80" y="15" fill="#0f172a" font-size="13" font-weight="800">A</text>
+                  <circle cx="25" cy="142" r="3.5" fill="#1e293b"/>
+                  <text x="12" y="154" fill="#0f172a" font-size="13" font-weight="800">B</text>
+                  <circle cx="235" cy="142" r="3.5" fill="#1e293b"/>
+                  <text x="238" y="154" fill="#0f172a" font-size="13" font-weight="800">C</text>
+                  <circle cx="130" cy="142" r="4" fill="#059669"/>
+                  <text x="123" y="161" fill="#047857" font-size="13" font-weight="800">M</text>
+                  <!-- Eticheta pe segment -->
+                  <text x="115" y="84" fill="#059669" font-size="11" font-weight="800">mediană</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="text-xs text-slate-700 space-y-1.5 mt-1">
+              <p><strong>Ce demonstrează desenul?</strong> Liniuțele egale de pe latura <span class="math-font">BC</span> arată că <span class="math-font font-bold text-emerald-800">BM = MC</span> (M este mijlocul lui BC).</p>
+              <p class="text-slate-600"><strong>Ce folosim în probleme:</strong> <span class="math-font">BM = MC = BC : 2</span>. Cele 3 mediane se intersectează în <strong>centrul de greutate G</strong> (<span class="math-font">AG = 2/3 AM</span>).</p>
+            </div>
+          </div>
+
+          <!-- DESEN 3: BISECTOAREA -->
+          <div class="rounded-xl bg-amber-50/50 border-2 border-amber-200 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-sm font-extrabold text-amber-900">✂ BISECTOAREA (∢BAE ≡ ∢CAE)</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">Unghiuri egale</span>
+              </div>
+
+              <!-- SVG Bisectoare -->
+              <div class="bg-white rounded-lg border border-amber-100 p-2 my-2">
+                <svg viewBox="0 0 260 175" class="w-full h-auto max-h-44 mx-auto" role="img" aria-label="Desen demonstrativ pentru bisectoarea în triunghi">
+                  <!-- Triunghiul ABC -->
+                  <polygon points="85,22 25,142 235,142" fill="#fffbeb" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+                  <!-- Bisectoarea AE -->
+                  <line x1="85" y1="22" x2="112" y2="142" stroke="#d97706" stroke-width="2.8"/>
+                  <!-- Arcuri de unghiuri congruente la vârful A -->
+                  <path d="M 73,46 A 27,27 0 0,0 91,48" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+                  <path d="M 91,53 A 32,32 0 0,0 108,41" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+                  <!-- Liniuțe pe arcuri -->
+                  <line x1="80" y1="44" x2="78" y2="51" stroke="#dc2626" stroke-width="1.8"/>
+                  <line x1="99" y1="45" x2="102" y2="51" stroke="#dc2626" stroke-width="1.8"/>
+                  <!-- Vârfuri și piciorul bisectoarei E -->
+                  <circle cx="85" cy="22" r="3.5" fill="#1e293b"/>
+                  <text x="80" y="15" fill="#0f172a" font-size="13" font-weight="800">A</text>
+                  <circle cx="25" cy="142" r="3.5" fill="#1e293b"/>
+                  <text x="12" y="154" fill="#0f172a" font-size="13" font-weight="800">B</text>
+                  <circle cx="235" cy="142" r="3.5" fill="#1e293b"/>
+                  <text x="238" y="154" fill="#0f172a" font-size="13" font-weight="800">C</text>
+                  <circle cx="112" cy="142" r="4" fill="#d97706"/>
+                  <text x="106" y="161" fill="#b45309" font-size="13" font-weight="800">E</text>
+                  <!-- Eticheta pe segment -->
+                  <text x="108" y="96" fill="#b45309" font-size="11" font-weight="800">bisectoare</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="text-xs text-slate-700 space-y-1.5 mt-1">
+              <p><strong>Ce demonstrează desenul?</strong> Cele două arce marcate egal la vârful <span class="math-font">A</span> arată că <span class="math-font font-bold text-amber-800">∢BAE ≡ ∢CAE</span>.</p>
+              <p class="text-slate-600"><strong>Ce folosim în probleme:</strong> <span class="math-font">∢BAE = ∢CAE = ∢BAC : 2</span>. Cele 3 bisectoare se intersectează în <strong>centrul cercului înscris I</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Criteriile de congruență & 3. Construcțiile cu rigla și compasul -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <!-- Card 2: Criteriile de congruență -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm card-hover">
+          <span class="px-2.5 py-1 rounded-md bg-teal-100 text-teal-900 text-xs font-bold">2. Criteriile de congruență (Oarecare & Dreptunghice)</span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-teal-950 text-white space-y-2">
+              <div class="font-extrabold text-teal-300 uppercase">Triunghiuri oarecare</div>
+              <div><strong>• LUL:</strong> două laturi și unghiul <em>cuprins între ele</em>.</div>
+              <div><strong>• ULU:</strong> o latură și două unghiuri <em>alăturate ei</em>.</div>
+              <div><strong>• LLL:</strong> toate cele 3 laturi respectiv congruente.</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-indigo-950 text-white space-y-2">
+              <div class="font-extrabold text-indigo-300 uppercase">Triunghiuri dreptunghice</div>
+              <div><strong>• CC:</strong> catetă – catetă</div>
+              <div><strong>• IC:</strong> ipotenuză – catetă</div>
+              <div><strong>• CU:</strong> catetă – unghi ascuțit</div>
+              <div><strong>• IU:</strong> ipotenuză – unghi ascuțit</div>
+            </div>
+          </div>
+          <div class="mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950">
+            <strong>💡 Pont pentru Evaluarea Sumativă:</strong> Caută în figură <strong>elementele „ascunse”</strong> (care nu sunt scrise în ipoteză): <em>latură comună</em>, <em>unghi comun</em>, <em>unghiuri opuse la vârf</em> sau <em>unghiuri alterne interne</em>!
+          </div>
+        </div>
+
+        <!-- Card 3: Construcția cu rigla și compasul -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm card-hover">
+          <span class="px-2.5 py-1 rounded-md bg-purple-100 text-purple-900 text-xs font-bold">3. Construcția cu rigla și compasul (LLL, LUL, ULU)</span>
+          <div class="space-y-2.5 mt-3 text-xs">
+            <div class="p-3 rounded-xl bg-purple-50/70 border border-purple-200">
+              <div class="font-extrabold text-purple-950">📐 Cazul LLL (se dau laturile a, b, c):</div>
+              <p class="text-slate-700 mt-0.5">Construim <span class="math-font">BC = a</span>; trasăm arcele <span class="math-font">C(B, c)</span> și <span class="math-font">C(C, b)</span>; intersecția arcelor este vârful <span class="math-font">A</span>.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-200">
+              <div class="font-extrabold text-blue-950">📐 Cazul LUL (se dau b, c și ∢A):</div>
+              <p class="text-slate-700 mt-0.5">Construim unghiul <span class="math-font">∢xAy ≡ ∢A</span>; luăm <span class="math-font">AB = c</span> pe <span class="math-font">[Ax</span> și <span class="math-font">AC = b</span> pe <span class="math-font">[Ay</span>; unim <span class="math-font">B</span> cu <span class="math-font">C</span>.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200">
+              <div class="font-extrabold text-emerald-950">📐 Cazul ULU (se dau a, ∢B, ∢C):</div>
+              <p class="text-slate-700 mt-0.5">Construim <span class="math-font">BC = a</span>; construim <span class="math-font">∢CBM ≡ ∢B</span> și <span class="math-font">∢BCN ≡ ∢C</span> de aceeași parte a lui <span class="math-font">BC</span>; intersecția semidreptelor este <span class="math-font">A</span>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rețeta demonstrației în 4 pași -->
+      <div class="bg-gradient-to-r from-slate-900 to-teal-950 text-white rounded-2xl p-6 shadow-lg">
+        <h3 class="text-lg sm:text-xl font-extrabold mb-3">🧭 Rețeta în 4 pași pentru „Metoda triunghiurilor congruente”</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="bg-white/10 p-3.5 rounded-xl border border-white/15">
+            <div class="text-amber-300 font-extrabold mb-1">PASUL 1: Alege triunghiurile</div>
+            <p class="text-slate-200">Scrie: <em>„Considerăm ΔABC și ΔDEF în care avem:”</em></p>
+          </div>
+          <div class="bg-white/10 p-3.5 rounded-xl border border-white/15">
+            <div class="text-sky-300 font-extrabold mb-1">PASUL 2: 3 perechi congruente</div>
+            <p class="text-slate-200">Enumeră cele 3 egalități (din ipoteză + elemente comune / opuse la vârf).</p>
+          </div>
+          <div class="bg-white/10 p-3.5 rounded-xl border border-white/15">
+            <div class="text-emerald-300 font-extrabold mb-1">PASUL 3: Precizează criteriul</div>
+            <p class="text-slate-200">Scrie: <em>„Rezultă ΔABC ≡ ΔDEF (criteriul LUL / ULU / LLL / IC...)”</em>.</p>
+          </div>
+          <div class="bg-white/10 p-3.5 rounded-xl border border-white/15">
+            <div class="text-rose-300 font-extrabold mb-1">PASUL 4: Trage concluzia</div>
+            <p class="text-slate-200">Scrie: <em>„Din congruența triunghiurilor rezultă AB = DE (sau ∢A ≡ ∢D).”</em></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- R — REFLECȚIE: ANTRENAMENT INTERACTIV (8 ITEMI)           -->
+    <!-- ========================================================= -->
+    <section id="reflectie" class="scroll-mt-24">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-11 h-11 rounded-2xl bg-emerald-500 text-white font-extrabold text-xl flex items-center justify-center shadow-md">R</div>
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Antrenament pe 3 niveluri de dificultate</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Reflecție: Testează-ți pregătirea înainte de Evaluarea sumativă!</h2>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 mb-6">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900">🎯 Test Interactiv de Antrenare (8 itemi din toate temele modulului)</h3>
+            <p class="text-xs text-slate-600">Alege răspunsul corect pentru fiecare item. Vei primi imediat explicația completă.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="px-3.5 py-1.5 rounded-xl bg-emerald-100 text-emerald-950 font-bold text-sm">
+              Scor: <span id="scoreVal">0</span> / <span id="totalVal">8</span>
+            </span>
+            <button onclick="resetGeoQuiz()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">Resetează</button>
+          </div>
+        </div>
+
+        <div id="geoQuizGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- E — EXTINDERE: SIMULARE EVALUARE SUMATIVĂ & QR            -->
+    <!-- ========================================================= -->
+    <section id="extindere" class="scroll-mt-24">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-11 h-11 rounded-2xl bg-rose-500 text-white font-extrabold text-xl flex items-center justify-center shadow-md">E</div>
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-rose-700">Autoevaluare & Fișe QR</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Extindere: Model de Evaluare Sumativă (30 puncte) & Barem</h2>
+        </div>
+      </div>
+
+      <!-- Generator QR pentru profesor -->
+      <div class="no-print bg-teal-50 border border-teal-200 rounded-2xl p-4 mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="text-xs text-teal-950">
+          <strong>📱 Coduri QR dinamice:</strong> După publicarea paginii pe GitHub Pages, introdu linkul ei aici pentru a actualiza codurile QR de pe fișe:
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="qrLinkInput" type="text" placeholder="https://webmasterupsc.github.io/triunghiuri-congruente/" class="px-3 py-2 rounded-xl border border-teal-300 bg-white text-xs w-full sm:w-80">
+          <button onclick="updateGeoQRs()" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold cursor-pointer">Actualizează QR</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Testul de 30 puncte -->
+        <div id="test-sumativ" class="lg:col-span-2 bg-white rounded-2xl border-2 border-teal-300 p-6 shadow-sm">
+          <div class="flex items-start justify-between gap-4 mb-4">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-teal-600 text-white text-xs font-extrabold">SIMULARE EVALUARE SUMATIVĂ • 30 PUNCTE</span>
+              <h3 class="text-xl font-extrabold text-slate-900 mt-2">Rezolvă în caiet (Timp recomandat: 45 minute)</h3>
+            </div>
+            <div class="flex flex-col items-center bg-slate-50 p-2 rounded-xl border border-slate-200 shrink-0">
+              <div id="qr-test" class="w-20 h-20 flex items-center justify-center"></div>
+              <span class="text-[10px] font-bold text-slate-600 mt-1">QR BAREM</span>
+            </div>
+          </div>
+
+          <div class="space-y-3 text-sm text-slate-800 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <div><strong>Item 1 (6p):</strong> Completează: <br>a) Dacă laturile unui triunghi sunt <span class="math-font">5 cm</span> și <span class="math-font">8 cm</span>, atunci a treia latură <span class="math-font">x</span> verifică: <span class="math-font">___ &lt; x &lt; ___</span>.<br>b) Segmentul ce unește un vârf cu mijlocul laturii opuse se numește ____________.<br>c) Două triunghiuri dreptunghice cu ipotenuza și un unghi ascuțit congruente sunt congruente după criteriul ______.</div>
+            <div><strong>Item 2 (6p):</strong> În <span class="math-font">ΔABC</span>, înălțimile <span class="math-font">BD</span> și <span class="math-font">CE</span> sunt congruente (<span class="math-font">BD = CE</span>). Demonstrează că <span class="math-font">ΔBCD ≡ ΔCBE</span>.</div>
+            <div><strong>Item 3 (7p):</strong> Segmentele <span class="math-font">AB</span> și <span class="math-font">CD</span> se intersectează în mijlocul lor comun <span class="math-font">O</span>. Demonstrează că <span class="math-font">ΔAOC ≡ ΔBOD</span> și dedu că <span class="math-font">AC ∥ BD</span>.</div>
+            <div><strong>Item 4 (5p):</strong> Descrie pașii construcției cu rigla și compasul a triunghiului <span class="math-font">MNP</span> cu <span class="math-font">MN = 6 cm, MP = 5 cm, NP = 4 cm</span>.</div>
+            <div><strong>Item 5 (6p — Cotidian):</strong> Pentru a afla lățimea <span class="math-font">AB</span> a unui lac, se fixează un punct <span class="math-font">C</span> pe uscat și se prelungesc <span class="math-font">AC</span> cu <span class="math-font">CD = AC</span> și <span class="math-font">BC</span> cu <span class="math-font">CE = BC</span>. Dacă <span class="math-font">DE = 34 m</span>, află <span class="math-font">AB</span>.</div>
+          </div>
+
+          <button onclick="document.getElementById('baremBox').classList.toggle('hidden')" class="mt-4 px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold cursor-pointer">
+            📋 Arată / Ascunde Baremul detaliat (30p)
+          </button>
+
+          <div id="baremBox" class="hidden mt-4 p-4 rounded-xl bg-teal-50 border border-teal-200 text-xs space-y-2 text-slate-800">
+            <div><strong>Item 1 (6p):</strong> a) <span class="math-font">3 cm &lt; x &lt; 13 cm</span> (2p); b) <em>mediană</em> (2p); c) <em>IU</em> (2p).</div>
+            <div><strong>Item 2 (6p):</strong> <span class="math-font">ΔBCD</span> și <span class="math-font">ΔCBE</span> dreptunghice (<span class="math-font">90°</span>), <span class="math-font">BD = CE</span> (ipoteză), <span class="math-font">BC</span> ipotenuză comună ⇒ <span class="math-font">ΔBCD ≡ ΔCBE</span> (criteriul <strong>IC</strong>).</div>
+            <div><strong>Item 3 (7p):</strong> <span class="math-font">AO = BO, CO = DO</span> (mijloc), <span class="math-font">∢AOC ≡ ∢BOD</span> (opuse la vârf) ⇒ <span class="math-font">ΔAOC ≡ ΔBOD</span> (<strong>LUL</strong>) ⇒ <span class="math-font">∢OAC ≡ ∢OBD</span> (alterne interne) ⇒ <span class="math-font">AC ∥ BD</span>.</div>
+            <div><strong>Item 4 (5p):</strong> Construim <span class="math-font">MN = 6 cm</span>; trasăm arcele <span class="math-font">C(M, 5 cm)</span> și <span class="math-font">C(N, 4 cm)</span>; intersecția lor este <span class="math-font">P</span> (criteriul <strong>LLL</strong>).</div>
+            <div><strong>Item 5 (6p):</strong> <span class="math-font">ΔACB ≡ ΔDCE</span> (<strong>LUL</strong>: <span class="math-font">AC = DC, BC = EC</span>, unghiuri opuse la vârf) ⇒ <span class="math-font">AB = DE = 34 m</span>.</div>
+          </div>
+        </div>
+
+        <!-- Checklist de pregătire -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">AUTOEVALUARE ELEV</span>
+            <h3 class="text-lg font-extrabold text-slate-900 mt-2 mb-3">Lista de verificare înainte de test</h3>
+            <div class="space-y-2.5 text-xs sm:text-sm text-slate-700">
+              <label class="flex items-start gap-2 cursor-pointer">
+                <input type="checkbox" class="mt-1 accent-teal-600">
+                <span>Știu să verific dacă 3 segmente formează un triunghi (<span class="math-font">a &lt; b + c</span>).</span>
+              </label>
+              <label class="flex items-start gap-2 cursor-pointer">
+                <input type="checkbox" class="mt-1 accent-teal-600">
+                <span>Deosebesc înălțimea, mediana și bisectoarea după marcajele de pe desen.</span>
+              </label>
+              <label class="flex items-start gap-2 cursor-pointer">
+                <input type="checkbox" class="mt-1 accent-teal-600">
+                <span>Recunosc criteriile <strong>LUL, ULU, LLL</strong> și <strong>CC, IC, CU, IU</strong>.</span>
+              </label>
+              <label class="flex items-start gap-2 cursor-pointer">
+                <input type="checkbox" class="mt-1 accent-teal-600">
+                <span>Știu să demonstrez congruența a două segmente sau unghiuri prin metoda triunghiurilor congruente.</span>
+              </label>
+              <label class="flex items-start gap-2 cursor-pointer">
+                <input type="checkbox" class="mt-1 accent-teal-600">
+                <span>Am la mine rigla, compasul și echerul ascuțite pentru construcții!</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col items-center">
+            <div id="qr-page" class="w-24 h-24 flex items-center justify-center bg-slate-50 p-1.5 rounded-xl border border-slate-200"></div>
+            <span class="text-[11px] font-bold text-slate-600 mt-1.5">Scanează pentru a exersa acasă!</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-slate-900 text-slate-400 text-xs py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>Matematică • Clasa a VII-a • Unitatea: Triunghiuri congruente (Model ERRE)</span>
+      <span>Pregătire pentru Evaluarea Sumativă</span>
+    </div>
+  </footer>
+
+  <script>
+    // 1. Laborator Inegalitatea triunghiului
+    function checkTriangleLab() {
+      const a = parseInt(document.getElementById('rangeA').value);
+      const b = parseInt(document.getElementById('rangeB').value);
+      const c = parseInt(document.getElementById('rangeC').value);
+      document.getElementById('labA').textContent = a;
+      document.getElementById('labB').textContent = b;
+      document.getElementById('labC').textContent = c;
+
+      const box = document.getElementById('triangleLabResult');
+      const ok = (a < b + c) && (b < a + c) && (c < a + b);
+      if (ok) {
+        box.className = 'p-4 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-100 text-emerald-950 border border-emerald-300';
+        box.innerHTML = `✅ DA, triunghiul EXISTĂ! (${a} < ${b}+${c}, ${b} < ${a}+${c}, ${c} < ${a}+${b}).`;
+      } else {
+        box.className = 'p-4 rounded-xl text-xs sm:text-sm font-semibold bg-rose-100 text-rose-950 border border-rose-300';
+        box.innerHTML = `❌ NU se poate forma un triunghi! O latură este mai mare sau egală cu suma celorlalte două.`;
+      }
+    }
+
+    // 2. Quiz de antrenament (8 itemi)
+    const geoQuestions = [
+      {
+        tag: 'Tema 1–2 • Inegalități în triunghi',
+        q: 'Care dintre următoarele triplete de numere pot reprezenta lungimile laturilor unui triunghi?',
+        opts: ['3 cm, 4 cm, 8 cm', '5 cm, 5 cm, 10 cm', '4 cm, 6 cm, 9 cm', '2 cm, 3 cm, 6 cm'],
+        ans: 2,
+        exp: '4 + 6 = 10 > 9 (cea mai mare latură este mai mică decât suma celorlalte două).'
+      },
+      {
+        tag: 'Tema 3 • Linii importante în triunghi',
+        q: 'În ΔABC, segmentul AM este mediană (M ∈ BC). Dacă BC = 14 cm, cât este lungimea segmentului BM?',
+        opts: ['14 cm', '7 cm', '28 cm', '3,5 cm'],
+        ans: 1,
+        exp: 'Mediana unește vârful cu mijlocul laturii opuse, deci BM = BC : 2 = 14 : 2 = 7 cm.'
+      },
+      {
+        tag: 'Tema 3 • Bisectoarea în triunghi',
+        q: 'În ΔABC, AD este bisectoare (D ∈ BC). Dacă ∢BAC = 68°, cât are ∢BAD?',
+        opts: ['68°', '136°', '34°', '22°'],
+        ans: 2,
+        exp: 'Bisectoarea împarte unghiul în două unghiuri congruente: 68° : 2 = 34°.'
+      },
+      {
+        tag: 'Tema 4 • Criterii de congruență',
+        q: 'În ΔABC și ΔDEF știm că AB = DE, AC = DF și ∢A ≡ ∢D. După ce criteriu sunt congruente triunghiurile?',
+        opts: ['ULU', 'LLL', 'LUL', 'Nu sunt congruente'],
+        ans: 2,
+        exp: 'Unghiul congruent este cuprins între cele două perechi de laturi congruente ⇒ criteriul LUL.'
+      },
+      {
+        tag: 'Tema 5 • Capcană frecventă',
+        q: 'Care dintre următoarele NU este un criteriu de congruență a triunghiurilor oarecare?',
+        opts: ['LUL', 'ULU', 'LLL', 'LLU'],
+        ans: 3,
+        exp: 'LLU (două laturi și un unghi necuprins între ele) nu asigură congruența triunghiurilor.'
+      },
+      {
+        tag: 'Tema 6–7 • Triunghiuri dreptunghice',
+        q: 'Două triunghiuri dreptunghice au ipotenuzele congruente și câte o catetă congruentă. Ce criteriu aplicăm?',
+        opts: ['CC (catetă-catetă)', 'IC (ipotenuză-catetă)', 'CU (catetă-unghi)', 'IU (ipotenuză-unghi)'],
+        ans: 1,
+        exp: 'Criteriul IC: ipotenuză-catetă.'
+      },
+      {
+        tag: 'Tema 8–9 • Construcții cu rigla și compasul',
+        q: 'Pentru a construi ΔABC când cunoaștem lungimile tuturor celor 3 laturi (AB, BC, AC), ce instrumente folosim?',
+        opts: ['Doar raportorul', 'Rigla negradată și compasul (criteriul LLL)', 'Doar echerul', 'Compasul și raportorul'],
+        ans: 1,
+        exp: 'Construcția triunghiului după LLL se realizează cu rigla negradată și compasul prin intersecția a două arce de cerc.'
+      },
+      {
+        tag: 'Tema 10 • Metoda triunghiurilor congruente',
+        q: 'În ΔABC isoscel (AB = AC), AM este mediană (M ∈ BC). Prin ce criteriu demonstrăm imediat că ΔABM ≡ ΔACM?',
+        opts: ['LLL (AB = AC, BM = CM, AM comună)', 'ULU', 'IC', 'CU'],
+        ans: 0,
+        exp: 'Avem AB = AC (ipoteză), BM = CM (M mijloc) și AM latură comună ⇒ ΔABM ≡ ΔACM conform criteriului LLL.'
+      }
+    ];
+
+    let gScore = 0;
+    let gAnswered = new Set();
+
+    function renderGeoQuiz() {
+      const grid = document.getElementById('geoQuizGrid');
+      document.getElementById('totalVal').textContent = geoQuestions.length;
+      grid.innerHTML = '';
+
+      geoQuestions.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between';
+        const btns = item.opts.map((opt, oIdx) => `
+          <button onclick="pickGeoAns(${idx}, ${oIdx}, this)" id="gq_${idx}_${oIdx}"
+            class="w-full text-left px-3 py-2 rounded-lg bg-white border border-slate-300 hover:border-teal-500 text-xs sm:text-sm font-medium transition cursor-pointer">
+            ${String.fromCharCode(65 + oIdx)}) ${opt}
+          </button>
+        `).join('');
+
+        card.innerHTML = `
+          <div>
+            <span class="text-[11px] font-bold uppercase text-teal-700">${item.tag}</span>
+            <p class="font-bold text-slate-900 text-sm mt-1 mb-3">${idx + 1}. ${item.q}</p>
+            <div class="space-y-2">${btns}</div>
+          </div>
+          <div id="gfb_${idx}" class="hidden mt-3 p-2.5 rounded-lg text-xs font-medium"></div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function pickGeoAns(qIdx, oIdx, btn) {
+      if (gAnswered.has(qIdx)) return;
+      gAnswered.add(qIdx);
+      const item = geoQuestions[qIdx];
+      const fb = document.getElementById(`gfb_${qIdx}`);
+      fb.classList.remove('hidden');
+
+      item.opts.forEach((_, i) => {
+        const b = document.getElementById(`gq_${qIdx}_${i}`);
+        b.disabled = true;
+        if (i === item.ans) b.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-950', 'font-bold');
+      });
+
+      if (oIdx === item.ans) {
+        gScore++;
+        document.getElementById('scoreVal').textContent = gScore;
+        fb.className = 'mt-3 p-2.5 rounded-lg text-xs font-semibold bg-emerald-100 text-emerald-900';
+        fb.textContent = '✅ Corect! ' + item.exp;
+      } else {
+        btn.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-950');
+        fb.className = 'mt-3 p-2.5 rounded-lg text-xs font-semibold bg-rose-100 text-rose-900';
+        fb.textContent = '❌ Greșit. ' + item.exp;
+      }
+    }
+
+    function resetGeoQuiz() {
+      gScore = 0;
+      gAnswered.clear();
+      document.getElementById('scoreVal').textContent = '0';
+      renderGeoQuiz();
+    }
+
+    function updateGeoQRs() {
+      const val = document.getElementById('qrLinkInput').value.trim();
+      let url = val || window.location.href.split('#')[0];
+      if (url.startsWith('file://')) url = 'https://webmasterupsc.github.io/triunghiuri-congruente/';
+      ['qr-test', 'qr-page'].forEach((id, i) => {
+        const el = document.getElementById(id);
+        el.innerHTML = '';
+        new QRCode(el, {
+          text: i === 0 ? `${url}#test-sumativ` : url,
+          width: i === 0 ? 76 : 90,
+          height: i === 0 ? 76 : 90,
+          colorDark: '#0f172a',
+          colorLight: '#ffffff'
+        });
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      checkTriangleLab();
+      renderGeoQuiz();
+      updateGeoQRs();
+    });
+  </script>
+</body>
+</html>
